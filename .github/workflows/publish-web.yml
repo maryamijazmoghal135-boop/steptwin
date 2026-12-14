@@ -1,0 +1,70 @@
+name: Publish web version
+
+# Builds the Expo web version and publishes it to the gh-pages branch.
+# Turn on GitHub Pages once: Settings → Pages → Branch "gh-pages", "/(root)".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-web
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck and lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      # A project site lives at https://<user>.github.io/<repo>/, so the app
+      # has to be built for that sub-path. Only set for this build, so local
+      # `npx expo start --web` keeps serving from "/".
+      - name: Set web base URL
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            cfg.expo.experiments = { ...(cfg.expo.experiments || {}), baseUrl: process.env.BASE_URL };
+            fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2));
+          '
+
+      - name: Build web
+        run: npx expo export --platform web
+
+      - name: Prepare for GitHub Pages
+        run: |
+          # Single-page app: serve the app for deep links too.
+          cp dist/index.html dist/404.html
+          # Expo puts its bundles in _expo/, which Jekyll would otherwise drop.
+          touch dist/.nojekyll
+
+      - name: Push to gh-pages
+        working-directory: dist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish web version from ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

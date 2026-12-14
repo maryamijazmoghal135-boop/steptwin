@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "StepTwin",
+    "slug": "steptwin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.steptwin.app",
+      "infoPlist": {
+        "NSMotionUsageDescription": "StepTwin counts your steps to keep your twin in shape.",
+        "NSCameraUsageDescription": "StepTwin uses the camera for your full-length twin photo and to scan friends’ codes.",
+        "NSPhotoLibraryUsageDescription": "Choose a full-length photo to create your twin.",
+        "UIBackgroundModes": [
+          "processing"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0E1A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.steptwin.app",
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-background-task",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#3DF5A7"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a full-length photo to create your twin.",
+          "cameraPermission": "Take a full-length photo to create your twin."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan a friend’s StepTwin code.",
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "StepTwin counts your steps to keep your twin in shape."
+        }
+      ]
+    ],
+    "scheme": "steptwin",
+    "backgroundColor": "#0A0E1A",
+    "splash": {
+      "backgroundColor": "#0A0E1A",
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain"
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

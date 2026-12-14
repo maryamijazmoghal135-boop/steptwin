@@ -50,12 +50,10 @@ jobs:
       - name: Build web
         run: npx expo export --platform web
 
-      - name: Prepare for GitHub Pages
-        run: |
-          # Single-page app: serve the app for deep links too.
-          cp dist/index.html dist/404.html
-          # Expo puts its bundles in _expo/, which Jekyll would otherwise drop.
-          touch dist/.nojekyll
+      # Make it installable as an app (manifest, icons, offline), plus
+      # 404.html for links to any screen and .nojekyll for the _expo/ folder.
+      - name: Make it an installable web app
+        run: node scripts/pwa.mjs dist "/${{ github.event.repository.name }}"
 
       - name: Push to gh-pages
         working-directory: dist

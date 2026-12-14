@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>StepTwin</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  
+    <meta name="theme-color" content="#0A0E1A">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Meet your twin — a living version of you that changes with every step you take.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="StepTwin">
+    <link rel="manifest" href="/steptwin/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/steptwin/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/steptwin/icons/favicon-48.png">
+    <style id="steptwin-app-shell">
+      html, body { background: #0A0E1A; overscroll-behavior: none; }
+      body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; touch-action: manipulation; }
+      /* On a computer or tablet, show the app as a phone-sized column. */
+      @media (min-width: 600px) {
+        body { background: radial-gradient(1200px 800px at 50% 0%, #121a33 0%, #05070D 70%); }
+        #root { max-width: 480px; width: 100%; margin: 0 auto; background: #0A0E1A;
+                box-shadow: 0 0 0 1px #1c2440, 0 30px 80px rgba(0, 0, 0, 0.6); }
+      }
+    </style>
+    <script>
+      // Chrome/Android fire this once, possibly before the app has loaded:
+      // keep it so the in-app "Install" button can use it.
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__steptwinInstall = e;
+        window.dispatchEvent(new Event('steptwin-installable'));
+      });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/steptwin/sw.js', { scope: '/steptwin/' }).catch(function () {});
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/steptwin/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/steptwin/_expo/static/js/web/__common-ee6997cf622441769ad26d69dfe3a3e2.js" defer></script><script src="/steptwin/_expo/static/js/web/entry-3ada3fe3806e1645b878262df16ed9aa.js" defer></script>
+</body>
+</html>
